@@ -1,0 +1,50 @@
+.project-sheet {
+  line-height: 1.35;
+}
+
+.project-sheet__intro {
+  max-width: 70ch;
+}
+
+.project-sheet__intro > .pt-blocks__h3[data-v-0f27b30d] {
+  margin-bottom: 0.18em;
+}
+
+.project-sheet__heading {
+  margin: 1.2em 0 0.6em;
+  padding-top: 0.65em;
+  border-top: 1px solid currentColor;
+}
+
+.project-sheet__columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.9rem, 3vw, 3rem);
+  align-items: start;
+  overflow-wrap: anywhere;
+}
+
+.project-sheet__heading h3,
+.project-sheet__intro h4,
+.project-sheet__columns h4 {
+  font-size: inherit;
+  font-weight: 600;
+}
+
+.project-sheet__columns .pt-blocks__p[data-v-0f27b30d] {
+  margin-bottom: 0.2em;
+}
+
+.project-sheet__columns .pt-blocks__h3[data-v-0f27b30d] {
+  margin: 0.85em 0 0.23em;
+}
+
+.project-sheet__columns .pt-blocks__h3[data-v-0f27b30d]:first-child {
+  margin-top: 0;
+}
+
+@media (max-width: 768px) {
+  .project-info .project-info__header:has(+ .project-sheet) {
+    border-bottom: 1px solid currentColor;
+  }
+}
