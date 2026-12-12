@@ -1,0 +1,81 @@
+.app {
+  --header-size: clamp(15px, 1.42vw, 21.5px);
+  --header-top: clamp(16px, 1.587vw, 24px);
+}
+
+.app .header-left {
+  top: var(--header-top);
+  left: clamp(16px, 1.587vw, 24px);
+}
+
+.app .logo,
+.app .menu {
+  top: var(--header-top);
+}
+
+.app .menu {
+  width: max-content;
+  right: clamp(16px, 1.984vw, 30px);
+  align-items: flex-end;
+}
+
+.app .contact-link,
+.app .logo,
+.app .menu__toggle {
+  font-size: var(--header-size);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.app .contact-link,
+.app .menu__toggle {
+  position: relative;
+}
+
+.contact-link {
+  --header-oval: url("/media/header/contact-oval.png");
+  --oval-ratio: 874 / 235;
+  --oval-width: 130%;
+  --oval-y: 0.15em;
+}
+
+.logo {
+  --header-oval: url("/media/header/sergi-falco-oval.png");
+  --oval-ratio: 1142 / 287;
+  --oval-width: 132%;
+  --oval-y: 0.08em;
+}
+
+.menu__toggle {
+  --header-oval: url("/media/header/menu-oval.png");
+  --oval-ratio: 602 / 221;
+  --oval-width: 142%;
+  --oval-y: 0.06em;
+}
+
+:is(.contact-link, .logo, .menu__toggle)::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: calc(50% + var(--oval-y));
+  width: var(--oval-width);
+  aspect-ratio: var(--oval-ratio);
+  transform: translate(-50%, -50%);
+  background: var(--header-oval) center / contain no-repeat;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.menu__toggle::after {
+  left: calc(50% - 0.09em);
+}
+
+:is(.contact-link, .logo, .menu__toggle):focus-visible::after {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  :is(.contact-link, .logo, .menu__toggle):hover::after {
+    opacity: 1;
+  }
+}
