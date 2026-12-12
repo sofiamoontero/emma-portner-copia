@@ -33,21 +33,21 @@
 }
 
 .contact-link {
-  --header-oval: url("/media/header/contact-oval.png");
+  --header-oval: url("/media/header/contact-oval.svg");
   --oval-ratio: 874 / 235;
   --oval-width: 130%;
   --oval-y: 0.15em;
 }
 
 .logo {
-  --header-oval: url("/media/header/sergi-falco-oval.png");
+  --header-oval: url("/media/header/sergi-falco-oval.svg");
   --oval-ratio: 1142 / 287;
   --oval-width: 132%;
   --oval-y: 0.08em;
 }
 
 .menu__toggle {
-  --header-oval: url("/media/header/menu-oval.png");
+  --header-oval: url("/media/header/menu-oval.svg");
   --oval-ratio: 602 / 221;
   --oval-width: 142%;
   --oval-y: 0.06em;
@@ -77,33 +77,5 @@
 @media (hover: hover) {
   :is(.contact-link, .logo, .menu__toggle):hover::after {
     opacity: 1;
-  }
-}
-
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  :is(.contact-link, .logo, .menu__toggle):hover::after {
-    animation: header-oval-tremble 760ms ease-in-out infinite;
-  }
-}
-
-@keyframes header-oval-tremble {
-  0%, 100% {
-    transform: translate(-50%, -50%);
-  }
-
-  19% {
-    transform: translate(calc(-50% + 0.6px), calc(-50% - 0.4px)) rotate(0.7deg);
-  }
-
-  42% {
-    transform: translate(calc(-50% - 0.5px), calc(-50% + 0.4px)) rotate(-0.65deg);
-  }
-
-  63% {
-    transform: translate(calc(-50% + 0.35px), calc(-50% + 0.15px)) rotate(0.4deg);
-  }
-
-  83% {
-    transform: translate(calc(-50% - 0.3px), calc(-50% - 0.25px)) rotate(-0.35deg);
   }
 }
