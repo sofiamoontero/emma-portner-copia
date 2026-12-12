@@ -1,12 +1,24 @@
 {
   "framework": null,
-  "buildCommand": "",
+  "buildCommand": "sh scripts/assemble-media.sh",
   "installCommand": "",
   "outputDirectory": "dist",
   "rewrites": [
-    { "source": "/index", "destination": "/index/index.html" },
-    { "source": "/info", "destination": "/info/index.html" },
-    { "source": "/contact", "destination": "/contact/index.html" },
-    { "source": "/imprint", "destination": "/imprint/index.html" }
+    {
+      "source": "/index",
+      "destination": "/index/index.html"
+    },
+    {
+      "source": "/info",
+      "destination": "/info/index.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact/index.html"
+    },
+    {
+      "source": "/imprint",
+      "destination": "/imprint/index.html"
+    }
   ]
 }

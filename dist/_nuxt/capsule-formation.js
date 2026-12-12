@@ -11,14 +11,14 @@ const profiles = [
   },
   {
     slug: "elephant",
-    preview: "/media/elephant-preview.mp4",
+    preview: "/media/riverland-preview.mp4",
     home: [-0.76, 0.64],
     arc: [-19, 13],
     circles: [[178.1,189.7,57.4],[214.6,186.5,85.3],[239.9,174.5,93],[288.1,144.6,90.3],[340.1,131.6,85.5]],
   },
   {
     slug: "FM",
-    preview: "/media/forever-maybe-preview.mp4",
+    preview: "/media/mr-banana-preview.mp4",
     home: [-0.12, -0.02],
     arc: [10, -14],
     circles: [[276.7,216.2,57.8],[316.1,229.3,51.5],[380.2,236.1,80.9],[417.5,252.8,100],[483,255.5,101],[329.1,335,85],[260.5,348.8,74]],
