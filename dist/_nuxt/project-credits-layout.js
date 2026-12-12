@@ -1,4 +1,4 @@
-import { a as element, b as component, e as useHead } from "./DhhtxXwB.js";
+import { a as element, b as component } from "./DhhtxXwB.js";
 import { P as PortableText } from "./DqrhXEKv.js";
 
 export default {
@@ -8,8 +8,6 @@ export default {
     credits: { type: Array, required: true },
   },
   setup(props) {
-    useHead({ link: [{ rel: "stylesheet", href: "/styles/project-credits.css" }] });
-
     return () => {
       const split = props.credits.findIndex(block => block?.startsCreditColumn);
       const left = props.credits.slice(1, split);
