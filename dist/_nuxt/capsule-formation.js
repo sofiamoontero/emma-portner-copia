@@ -18,7 +18,7 @@ const profiles = [
   },
   {
     slug: "FM",
-    preview: "/media/mr-banana-preview.mp4",
+    preview: "/media/mr-banana-preview-0132.mp4",
     home: [-0.12, -0.02],
     arc: [10, -14],
     circles: [[276.7,216.2,57.8],[316.1,229.3,51.5],[380.2,236.1,80.9],[417.5,252.8,100],[483,255.5,101],[329.1,335,85],[260.5,348.8,74]],
