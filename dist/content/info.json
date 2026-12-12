@@ -1,1 +1,153 @@
-{"_id":"info","text":[{"_key":"603bed0eb11a","_type":"block","children":[{"_key":"e372ce942086","_type":"span","marks":[],"text":"Emma Portner is an inimitable Canadian director-choreographer, dancer, and actor whose interdisciplinary practice touches dance, theatre, film, music, and fine art. Her work interrogates the body as a site of psychological, social, and aesthetic tension, collapsing distinctions between choreography, image, installation, performance, and spectatorship."}],"markDefs":[],"style":"normal"},{"_key":"3c3aadb778a9","_type":"block","children":[{"_key":"7d9003786794","_type":"span","marks":[],"text":"An Olivier Award nominee, Portner has been described by The New York Times as “beguiling,” and by critics as being “from another planet.” Born in Ottawa in 1994, she trained summers at the National Ballet of Canada and The Ailey School in New York. At twenty, she became the youngest woman to choreograph a West End musical with "},{"_key":"a04ef29b0a92","_type":"span","marks":["em"],"text":"Bat Out of Hell"},{"_key":"622de256573f","_type":"span","marks":[],"text":". Her early dance films, disseminated through YouTube, accumulated millions of views and established an idiosyncratic practice between the cinematic and the live."}],"markDefs":[],"style":"normal"},{"_key":"7bba7b440719","_type":"block","children":[{"_key":"e2c68900cf08","_type":"span","marks":[],"text":"Portner has created for the National Ballet of Canada, Royal Danish Ballet, Norwegian National Ballet, GöteborgsOperans Danskompani, Bayerisches Staatsballett, Kammerballetten, and Royal Swedish Ballet, alongside artists including Maggie Rogers, Blood Orange / Dev Hynes, Justin Bieber, and Sylvan Esso. Her work has been presented at the Solomon R. Guggenheim Museum, Jacob’s Pillow, Lafayette Anticipations, and Théâtre des Champs-Élysées."}],"markDefs":[],"style":"normal"},{"_key":"a0830dc2c0fd","_type":"block","children":[{"_key":"2a1c3c29eb02","_type":"span","marks":[],"text":"Recent works include "},{"_key":"ea022666f6f3","_type":"span","marks":["em"],"text":"Megahertz"},{"_key":"bd01781ac716","_type":"span","marks":[],"text":", "},{"_key":"92caab9d8965","_type":"span","marks":["em"],"text":"Forever, Maybe"},{"_key":"a7dccbd6b7ba","_type":"span","marks":[],"text":", "},{"_key":"a72cf71af532","_type":"span","marks":["em"],"text":"Bathtub Ballet"},{"_key":"e171a7adbc98","_type":"span","marks":[],"text":", "},{"_key":"ec50f20bc113","_type":"span","marks":["em"],"text":"All My Solos Were Prayers"},{"_key":"b02f04749c84","_type":"span","marks":[],"text":", and "},{"_key":"48024829db56","_type":"span","marks":["em"],"text":"Elephant"},{"_key":"33212c47859c","_type":"span","marks":[],"text":". Alongside her performance practice, Portner has worked extensively across music, fashion, film, and advertising, and has performed in "},{"_key":"0e0876f36570","_type":"span","marks":["em"],"text":"Ghostbusters: Afterlife"},{"_key":"fa0176ae5319","_type":"span","marks":[],"text":" and A24’s "},{"_key":"1e0c34fcfceb","_type":"span","marks":["em"],"text":"I Saw the TV Glow"},{"_key":"343021593bff","_type":"span","marks":[],"text":", directed by Jane Schoenbrun."}],"markDefs":[],"style":"normal"},{"_key":"c8617af12eb9","_type":"block","children":[{"_key":"a7ba332b4372","_type":"span","marks":[],"text":"Her forthcoming commissions include new works for Kammerballetten, the National Ballet of Canada, Bayerisches Staatsballett, and Royal Winnipeg Ballet.\n"}],"markDefs":[],"style":"normal"},{"_key":"5ef123a4fd54","_type":"block","children":[{"_key":"a7ba332b4372","_type":"span","marks":[],"text":"\nShe is ready to choreograph your commercials, challenge your company dancers, move your grandparents, and heal alongside you."}],"markDefs":[],"style":"normal"},{"_key":"4926e9e9151c","_type":"block","children":[{"_key":"cb80f0c624b2","_type":"span","marks":[],"text":""}],"markDefs":[],"style":"normal"},{"_key":"bb03d64c87c3","_type":"block","children":[{"_key":"61f00d5218b5","_type":"span","marks":[],"text":"\nbookings@emmaportner.com"}],"markDefs":[],"style":"normal"},{"_key":"766ecf0e9467","_type":"block","children":[{"_key":"bcb8d5cbd3dd","_type":"span","marks":[],"text":"info@emmaportner.com"}],"markDefs":[],"style":"normal"}]}
+{
+  "_id": "info",
+  "text": [
+    {
+      "_key": "sergi-about-1",
+      "_type": "block",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_key": "sergi-about-1-0",
+          "_type": "span",
+          "marks": [],
+          "text": "Sergi Falcó es director audiovisual, guionista y montador. Su trabajo abarca la ficción, el documental y los contenidos digitales. A lo largo de su trayectoria ha combinado la escritura y la dirección con la producción y el montaje."
+        }
+      ]
+    },
+    {
+      "_key": "sergi-about-2",
+      "_type": "block",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_key": "sergi-about-2-0",
+          "_type": "span",
+          "marks": [],
+          "text": "En ficción, codirigió y coescribió "
+        },
+        {
+          "_key": "sergi-about-2-1",
+          "_type": "span",
+          "marks": [
+            "em"
+          ],
+          "text": "Mr. Banana: Querida Alba"
+        },
+        {
+          "_key": "sergi-about-2-2",
+          "_type": "span",
+          "marks": [],
+          "text": " junto a Guille M. Marqués y se encargó también del montaje. En "
+        },
+        {
+          "_key": "sergi-about-2-3",
+          "_type": "span",
+          "marks": [
+            "em"
+          ],
+          "text": "¡Vaya show!"
+        },
+        {
+          "_key": "sergi-about-2-4",
+          "_type": "span",
+          "marks": [],
+          "text": " asumió la dirección, el guion, la jefatura de producción y el montaje, y en "
+        },
+        {
+          "_key": "sergi-about-2-5",
+          "_type": "span",
+          "marks": [
+            "em"
+          ],
+          "text": "A Sombra Da Ría"
+        },
+        {
+          "_key": "sergi-about-2-6",
+          "_type": "span",
+          "marks": [],
+          "text": " firmó la dirección y el guion y ejerció como jefe de producción. En "
+        },
+        {
+          "_key": "sergi-about-2-7",
+          "_type": "span",
+          "marks": [
+            "em"
+          ],
+          "text": "Riverland el documental 2K24"
+        },
+        {
+          "_key": "sergi-about-2-8",
+          "_type": "span",
+          "marks": [],
+          "text": " trabajó en dirección, cámara y montaje. También ha formado parte de equipos de rodaje en tareas de ayudantía de dirección, producción y continuidad."
+        }
+      ]
+    },
+    {
+      "_key": "sergi-about-3",
+      "_type": "block",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_key": "sergi-about-3-0",
+          "_type": "span",
+          "marks": [],
+          "text": "En el ámbito digital, ha editado piezas para redes sociales en Dorobo y ha adaptado episodios del pódcast "
+        },
+        {
+          "_key": "sergi-about-3-1",
+          "_type": "span",
+          "marks": [
+            "em"
+          ],
+          "text": "Fora de cobertura"
+        },
+        {
+          "_key": "sergi-about-3-2",
+          "_type": "span",
+          "marks": [],
+          "text": ", de À Punt, a vídeos breves para su difusión en redes. Su experiencia incluye la cobertura fotográfica para Elegant Discoteca y Giulani’s Ocean y la optimización de contenidos digitales durante sus prácticas en el Instituto de las Nuevas Tecnologías de la Imagen, donde trabajó con títulos, descripciones y miniaturas."
+        }
+      ]
+    },
+    {
+      "_key": "sergi-about-4",
+      "_type": "block",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_key": "sergi-about-4-0",
+          "_type": "span",
+          "marks": [],
+          "text": "Se formó en Comunicación Audiovisual en la Universitat Jaume I y cursó un máster en Dirección de Cine en el Instituto del Cine de Madrid. Complementó esa formación con estudios de escritura de guion en RTVE, guion cinematográfico en la Universitat Politècnica de València, dirección de actores en la Universitat Jaume I y edición con DaVinci Resolve en AuraProds. Su lengua materna es el castellano y cuenta con un nivel C1 de valenciano y B2 de inglés."
+        }
+      ]
+    },
+    {
+      "_key": "sergi-about-5",
+      "_type": "block",
+      "style": "normal",
+      "markDefs": [
+        {
+          "_type": "link",
+          "_key": "sergi-about-5-link",
+          "href": "mailto:sergifalcoa@gmail.com"
+        }
+      ],
+      "children": [
+        {
+          "_key": "sergi-about-5-0",
+          "_type": "span",
+          "marks": [
+            "sergi-about-5-link"
+          ],
+          "text": "sergifalcoa@gmail.com"
+        }
+      ]
+    }
+  ]
+}

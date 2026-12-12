@@ -15,10 +15,13 @@
     {
       "source": "/contact",
       "destination": "/contact/index.html"
-    },
+    }
+  ],
+  "redirects": [
     {
-      "source": "/imprint",
-      "destination": "/imprint/index.html"
+      "source": "/imprint/:path*",
+      "destination": "/info",
+      "permanent": true
     }
   ]
 }
