@@ -1,0 +1,1 @@
+import{c as e,_ as n}from"./oJ7vh8jL.js";import{e as o,j as _,o as r}from"./DhhtxXwB.js";import"./e6fX49G6.js";import"./DlAUqK2U.js";const s=e(n),d={__name:"[slug]",setup(a){return o({title:"Islands",ogTitle:"Emma Portner - Islands",twitterTitle:"Emma Portner - Islands"}),(c,l)=>{const t=s;return r(),_(t)}}};export{d as default};
