@@ -122,3 +122,12 @@
 .app .menu__link[href="/info"] {
   font-family: "Menu Info Italic", "PP Editorial Old", serif;
 }
+
+.app .menu--open::before {
+  content: "";
+  position: absolute;
+  inset: -0.25rem -0.55rem -0.4rem;
+  z-index: -1;
+  background: #f5f5f5;
+  pointer-events: none;
+}
