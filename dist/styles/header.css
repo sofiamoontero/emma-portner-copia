@@ -94,25 +94,21 @@
   unicode-range: U+004F;
 }
 
-.app .menu {
-  --open-menu-size: clamp(25px, 2.4vw, 36px);
-}
-
-.app .menu--open .menu__toggle,
 .app .menu__links {
-  font-size: var(--open-menu-size);
-  line-height: 1.03;
+  align-items: flex-end;
+  gap: 0.06em;
+  font-size: var(--header-size);
+  line-height: 1.1;
+  text-align: right;
   text-transform: uppercase;
 }
 
-.app .menu__links {
-  align-items: flex-end;
-  gap: 0.04em;
-  text-align: right;
+.app .menu--open .menu__links {
+  padding-top: 0.18em;
 }
 
-.app .menu--open .menu__links {
-  padding-top: 0.1em;
+.app .menu .menu__link {
+  text-decoration: none;
 }
 
 .app .menu__link[href="/index"] {
