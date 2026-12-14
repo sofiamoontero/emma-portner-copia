@@ -19,6 +19,17 @@
   ],
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "emma-portner-copia.vercel.app"
+        }
+      ],
+      "destination": "https://sergifalco.vercel.app/:path*",
+      "permanent": false
+    },
+    {
       "source": "/imprint/:path*",
       "destination": "/info",
       "permanent": true

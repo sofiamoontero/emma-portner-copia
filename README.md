@@ -1,6 +1,6 @@
 # Sergi Falcó — Physical Narratives
 
-[Web pública](https://sergifalco-iota.vercel.app/)
+[Web pública](https://sergifalco.vercel.app/)
 
 Copia estática con una portada animada en forma de S que se abre en cinco cápsulas interactivas. Los proyectos mantienen el reproductor y los enlaces de la web de referencia.
 
