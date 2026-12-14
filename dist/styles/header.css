@@ -79,3 +79,46 @@
     opacity: 1;
   }
 }
+
+@font-face {
+  font-family: "Menu Index Italic";
+  src: url("/fonts/PPEditorialOld-UltralightItalic.otf") format("opentype");
+  font-display: swap;
+  unicode-range: U+0049;
+}
+
+@font-face {
+  font-family: "Menu Info Italic";
+  src: url("/fonts/PPEditorialOld-UltralightItalic.otf") format("opentype");
+  font-display: swap;
+  unicode-range: U+004F;
+}
+
+.app .menu {
+  --open-menu-size: clamp(25px, 2.4vw, 36px);
+}
+
+.app .menu--open .menu__toggle,
+.app .menu__links {
+  font-size: var(--open-menu-size);
+  line-height: 1.03;
+  text-transform: uppercase;
+}
+
+.app .menu__links {
+  align-items: flex-end;
+  gap: 0.04em;
+  text-align: right;
+}
+
+.app .menu--open .menu__links {
+  padding-top: 0.1em;
+}
+
+.app .menu__link[href="/index"] {
+  font-family: "Menu Index Italic", "PP Editorial Old", serif;
+}
+
+.app .menu__link[href="/info"] {
+  font-family: "Menu Info Italic", "PP Editorial Old", serif;
+}
