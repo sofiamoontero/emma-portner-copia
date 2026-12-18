@@ -1,11 +1,126 @@
+import {
+  a as element, b as component, e as useHead, n as computed, r as ref,
+  f as onMounted, h as onUnmounted,
+} from "./DhhtxXwB.js";
+import { P as PortableText } from "./DqrhXEKv.js";
 import ProjectCreditsLayout from "./project-credits-layout.js";
-import{l as I,g as N,e as E,m as A,n as P,f as T,h as B,c as a,p as m,t as l,i as c,a as o,d as L,F as V,q as F,s as g,r as b,o as i,b as h,v as D}from"./DhhtxXwB.js";import{c as M}from"./e6fX49G6.js";import{P as w}from"./DqrhXEKv.js";import{_ as Y}from"./DlAUqK2U.js";const j=`*[_type == "index"] | order(date desc) {
-  _id,
-  title,
-  date,
-  location,
-  category,
-  credits,
-  info,
-  link
-}`,R=I("index",{state:()=>({entries:[],loading:!1,error:null}),getters:{ready:n=>n.entries.length>0&&!n.loading},actions:{async fetchAll(){if(!this.loading){this.loading=!0,this.error=null;try{const n=N(),r=M({projectId:n.public.sanityProjectId,dataset:n.public.sanityDataset});this.entries=await fetch("/content/index.json").then(response=>{if(!response.ok)throw new Error("Content unavailable");return response.json()})}catch(n){throw console.error("[index] fetch failed",n),this.error=n instanceof Error?n.message:"Failed to load index",n}finally{this.loading=!1}}}}}),U={class:"index-page"},$={key:0,class:"index-page__error"},q=["onClick","aria-expanded"],z={class:"index-row__year"},O={class:"index-row__category"},Q={class:"index-row__title"},G={class:"index-row__place"},H=["inert"],J={class:"index-row__detail"},K={class:"index-row__detail-grid"},W={key:0,class:"index-row__credits"},X={key:1,class:"index-row__info"},Z=["href"],ee={__name:"index-view",setup(n){E({title:"Index",ogTitle:"Sergi Falcó",twitterTitle:"Sergi Falcó"});const r=R(A().$pinia),d=b(null),_=b("desc"),y=P(()=>{const t=[...r.entries||[]],s=_.value==="asc"?1:-1;return t.sort((e,x)=>{const p=e.date||"",f=x.date||"";return p===f?0:p<f?-s:s}),t});function v(t){if(!t)return"";const s=/^(\d{4})/.exec(t);if(s)return s[1];const e=new Date(t);return Number.isNaN(e.getTime())?"":String(e.getFullYear())}function k(t){return t?t.charAt(0).toUpperCase()+t.slice(1):""}function u(t){return Array.isArray(t)&&t.length>0}function C(){_.value=_.value==="desc"?"asc":"desc"}function S(t){d.value=d.value===t?null:t}return T(async()=>{document.documentElement.classList.add("index-route"),document.body.classList.add("index-route");try{await r.fetchAll()}catch{}}),B(()=>{document.documentElement.classList.remove("index-route"),document.body.classList.remove("index-route")}),(t,s)=>(i(),a("div",U,[m(r).error?(i(),a("p",$,l(m(r).error),1)):c("",!0),o("div",{class:g(["index-table",{"index-table--has-open":d.value}])},[o("div",{class:"index-table__head"},[o("button",{type:"button",class:"index-table__sort",onClick:C,"aria-label":"Sort by year"},[...s[1]||(s[1]=[L(" Year ",-1),o("span",{class:"index-table__arrows","aria-hidden":"true"},"↑↓",-1)])]),s[2]||(s[2]=o("span",{class:"index-table__col index-table__col--category"},"Category",-1)),s[3]||(s[3]=o("span",{class:"index-table__col index-table__col--title"},"Title",-1)),s[4]||(s[4]=o("span",{class:"index-table__col index-table__col--place"},"Place",-1))]),(i(!0),a(V,null,F(y.value,e=>(i(),a("div",{key:e._id,class:g(["index-row",{"index-row--open":d.value===e._id}])},[o("button",{type:"button",class:"index-row__main","aria-expanded":d.value===e._id,onClick:x=>S(e._id)},[o("span",z,l(v(e.date)),1),o("span",O,l(k(e.category)),1),o("span",Q,l(e.title),1),o("span",G,l(e.location),1)],8,q),o("div",{class:"index-row__detail-wrap",inert:d.value!==e._id},[o("div",J,[e.credits?.some(block=>block?.startsCreditColumn)?h(ProjectCreditsLayout,{intro:e.info,credits:e.credits}):o("div",K,[u(e.credits)?(i(),a("div",W,[h(w,{blocks:e.credits},null,8,["blocks"])])):c("",!0),u(e.info)?(i(),a("div",X,[h(w,{blocks:e.info},null,8,["blocks"])])):c("",!0)]),e.link?(i(),a("a",{key:0,class:"index-row__more",href:e.link,target:"_blank",rel:"noopener noreferrer",onClick:s[0]||(s[0]=D(()=>{},["stop"]))}," more info ",8,Z)):c("",!0)])],8,H)],2))),128))],2)]))}},ae=Y(ee,[["__scopeId","data-v-b3ce1e11"]]);export{ae as default};
+
+const spanishOrder = new Intl.Collator("es");
+const year = entry => (entry.date ?? "").slice(0, 4);
+const sortedRoles = entry => [...(entry.roles ?? [])].sort(spanishOrder.compare);
+const roleText = entry => sortedRoles(entry).join(" · ");
+
+export default {
+  name: "PortfolioIndex",
+  setup() {
+    useHead({ title: "Index", ogTitle: "Sergi Falcó", twitterTitle: "Sergi Falcó" });
+    const entries = ref([]);
+    const currentEntry = ref(null);
+    const sortColumn = ref("year");
+    const sortDirection = ref("descending");
+    const selectedRole = ref("");
+    const error = ref("");
+
+    const roles = computed(() => [...new Set(entries.value.flatMap(entry => entry.roles ?? []))]
+      .sort(spanishOrder.compare));
+    const orderedEntries = computed(() => {
+      const results = entries.value.filter(entry => !selectedRole.value || entry.roles?.includes(selectedRole.value));
+      const sortValue = sortColumn.value === "year" ? year : roleText;
+      const direction = sortDirection.value === "ascending" ? 1 : -1;
+      return results.sort((left, right) => direction * spanishOrder.compare(sortValue(left), sortValue(right)));
+    });
+
+    onMounted(async () => {
+      document.documentElement.classList.add("index-route");
+      document.body.classList.add("index-route");
+      try {
+        const response = await fetch("/content/index.json");
+        if (!response.ok) throw new Error("No se pudo cargar el índice.");
+        entries.value = await response.json();
+      } catch {
+        error.value = "No se pudo cargar el índice.";
+      }
+    });
+    onUnmounted(() => {
+      document.documentElement.classList.remove("index-route");
+      document.body.classList.remove("index-route");
+    });
+
+    function sortButton(column, label) {
+      const active = sortColumn.value === column;
+      const arrow = !active ? "↑↓" : sortDirection.value === "ascending" ? "↑" : "↓";
+      return element("button", {
+        type: "button", class: "index-table__sort",
+        "aria-label": "Ordenar por " + label.toLocaleLowerCase("es") + (active ? ", orden " +
+          (sortDirection.value === "ascending" ? "ascendente" : "descendente") : ""),
+        onClick: () => {
+          sortDirection.value = active && sortDirection.value === "ascending" ? "descending" : "ascending";
+          sortColumn.value = column;
+        },
+      }, [label + " ", element("span", { class: "index-table__arrows", "aria-hidden": "true" }, arrow)]);
+    }
+
+    function detail(entry) {
+      const content = entry.credits?.some(block => block.startsCreditColumn)
+        ? component(ProjectCreditsLayout, { intro: entry.info, credits: entry.credits })
+        : [
+            entry.info?.length ? component(PortableText, { blocks: entry.info }) : null,
+            entry.credits?.length ? element("div", { class: "index-row__crew" }, [
+              component(PortableText, { blocks: entry.credits.slice(0, 1) }),
+              element("div", { class: "index-row__crew-lines" }, [
+                component(PortableText, { blocks: entry.credits.slice(1) }),
+              ]),
+            ]) : null,
+          ];
+      return element("div", { class: "index-row__detail" }, [
+        entry.status ? element("p", { class: "index-row__status" }, entry.status) : null,
+        ...[content].flat(),
+        entry.link ? element("a", { class: "index-row__more", href: entry.link,
+          target: "_blank", rel: "noopener noreferrer" }, "Más información") : null,
+      ]);
+    }
+
+    function row(entry) {
+      const open = currentEntry.value === entry._id;
+      const detailsId = "index-details-" + entry._id;
+      return element("div", { class: ["index-row", { "index-row--open": open }], key: entry._id }, [
+        element("button", {
+          type: "button", class: "index-row__main", "aria-expanded": open, "aria-controls": detailsId,
+          onClick: () => { currentEntry.value = open ? null : entry._id; },
+        }, [
+          element("span", { class: "index-row__year" }, year(entry)),
+          element("span", { class: "index-row__category" }, entry.category),
+          element("span", { class: "index-row__title" }, [
+            entry.title,
+            element("small", { class: "index-row__mobile-meta" }, [entry.category, entry.location].filter(Boolean).join(" · ")),
+          ]),
+          element("span", { class: "index-row__place" }, entry.location),
+          element("span", { class: "index-row__role" }, roleText(entry)),
+        ]),
+        element("div", { class: "index-row__detail-wrap", id: detailsId, inert: !open }, [detail(entry)]),
+      ]);
+    }
+
+    return () => element("div", { class: "index-page", lang: "es" }, [
+      error.value ? element("p", { class: "index-page__error", role: "alert" }, error.value) : null,
+      element("div", { class: "index-table__filters" }, [
+        element("label", { for: "index-role-filter" }, "Filtrar por cargo"),
+        element("select", {
+          id: "index-role-filter", value: selectedRole.value,
+          onChange: event => { selectedRole.value = event.target.value; currentEntry.value = null; },
+        }, [element("option", { value: "" }, "Todos"), ...roles.value.map(role =>
+          element("option", { value: role, key: role }, role))]),
+      ]),
+      element("div", { class: ["index-table", { "index-table--has-open": currentEntry.value }] }, [
+        element("div", { class: "index-table__head" }, [
+          sortButton("year", "Año"),
+          element("span", { class: "index-table__col--category" }, "Categoría"),
+          element("span", null, "Título"),
+          element("span", { class: "index-table__col--place" }, "Lugar"),
+          sortButton("role", "Cargo"),
+        ]),
+        ...orderedEntries.value.map(row),
+      ]),
+    ]);
+  },
+};

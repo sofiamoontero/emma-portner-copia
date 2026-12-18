@@ -56,7 +56,7 @@ export const CAPSULE_COUNT = profiles.length;
 
 export function chooseCapsuleProjects(projects) {
   return profiles.flatMap(({ slug, preview }) => {
-    const project = projects.find((entry) => entry.slug === slug && entry.vimeoLink);
+    const project = projects.find((entry) => entry.slug === slug && (entry.vimeoLink || entry.thumbnailUrl));
     return project ? [{ ...project, previewUrl: preview ?? project.previewUrl }] : [];
   });
 }
