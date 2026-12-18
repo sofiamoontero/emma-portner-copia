@@ -10,19 +10,79 @@
 .index-table__filters {
   display: flex;
   justify-content: flex-end;
+  margin-bottom: .85rem;
+}
+.index-role-filter {
+  position: relative;
+  width: min(100%, 16rem);
+  font-family: "PP Editorial Old", serif;
+}
+.index-role-filter__trigger, .index-role-filter__option {
+  border: 0;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+}
+.index-role-filter__trigger {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) .45em;
   align-items: baseline;
   gap: .55em;
-  margin-bottom: .7em;
-}
-.index-table__filters select {
-  max-width: 55%;
-  color: inherit;
-  font: inherit;
-  background: transparent;
-  border: 0;
+  width: 100%;
   border-bottom: 1px solid currentColor;
-  border-radius: 0;
+  padding: .3em 0 .45em;
+  text-align: left;
 }
+.index-role-filter__label { color: #4a4744; }
+.index-role-filter__value {
+  text-align: right;
+  font-style: italic;
+  overflow-wrap: anywhere;
+}
+.index-role-filter__arrow {
+  align-self: center;
+  width: .38em;
+  height: .38em;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: translateY(-.1em) rotate(45deg);
+}
+.index-role-filter__trigger[aria-expanded="true"] .index-role-filter__arrow {
+  transform: translateY(.1em) rotate(225deg);
+}
+.index-role-filter__options {
+  position: absolute;
+  z-index: 3;
+  inset: calc(100% + .18em) 0 auto;
+  max-height: min(55vh, 23rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+  margin: 0;
+  padding: .25em .6em;
+  color: #161513;
+  background: #f7f6f4;
+  border-block: 1px solid currentColor;
+}
+.index-role-filter__options li + li { border-top: 1px solid #dedbd6; }
+.index-role-filter__option {
+  display: grid;
+  grid-template-columns: .8em 1fr;
+  align-items: baseline;
+  gap: .3em;
+  width: 100%;
+  padding: .42em .12em;
+  text-align: left;
+}
+.index-role-filter__option::before { content: ""; }
+.index-role-filter__option[aria-pressed="true"] { font-style: italic; }
+.index-role-filter__option[aria-pressed="true"]::before {
+  content: "•";
+  align-self: center;
+  font-size: .75em;
+}
+.index-role-filter__option:hover { background: #ebe8e3; }
 .index-row__role { overflow-wrap: anywhere; }
 .index-row__mobile-meta { display: none; }
 .index-row__status { font-weight: 600; margin-bottom: .55em; }
@@ -31,7 +91,7 @@
 .index-row__crew h4 { break-after: avoid; margin-top: .7em; }
 .index-row__crew-lines { column-count: 2; column-gap: 2em; }
 .index-row__main:focus-visible, .index-table__sort:focus-visible,
-.index-table__filters select:focus-visible { outline: 1px solid currentColor; outline-offset: 3px; }
+.index-role-filter__trigger:focus-visible, .index-role-filter__option:focus-visible { outline: 1px solid currentColor; outline-offset: 3px; }
 @media (max-width: 880px) {
   .index-table { --index-columns: 3em minmax(0, 1.45fr) minmax(0, 1fr); }
   .index-table__col--category, .index-table__col--place,

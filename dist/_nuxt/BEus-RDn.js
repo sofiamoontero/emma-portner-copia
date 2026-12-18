@@ -19,6 +19,9 @@ export default {
     const sortColumn = ref("year");
     const sortDirection = ref("descending");
     const selectedRole = ref("");
+    const filterOpen = ref(false);
+    const filterContainer = ref(null);
+    const filterTrigger = ref(null);
     const error = ref("");
 
     const roles = computed(() => [...new Set(entries.value.flatMap(entry => entry.roles ?? []))]
@@ -30,7 +33,12 @@ export default {
       return results.sort((left, right) => direction * spanishOrder.compare(sortValue(left), sortValue(right)));
     });
 
+    function dismissOutside(event) {
+      if (!filterContainer.value?.contains(event.target)) filterOpen.value = false;
+    }
+
     onMounted(async () => {
+      document.addEventListener("pointerdown", dismissOutside);
       document.documentElement.classList.add("index-route");
       document.body.classList.add("index-route");
       try {
@@ -42,9 +50,52 @@ export default {
       }
     });
     onUnmounted(() => {
+      document.removeEventListener("pointerdown", dismissOutside);
       document.documentElement.classList.remove("index-route");
       document.body.classList.remove("index-route");
     });
+
+    function renderRoleFilter() {
+      const options = ["", ...roles.value];
+      return element("div", { class: "index-table__filters" }, [
+        element("div", {
+          class: "index-role-filter", ref: filterContainer,
+          onKeydown: event => {
+            if (event.key !== "Escape" || !filterOpen.value) return;
+            event.preventDefault();
+            filterOpen.value = false;
+            filterTrigger.value.focus();
+          },
+          onFocusout: event => {
+            if (event.relatedTarget && !filterContainer.value.contains(event.relatedTarget)) {
+              filterOpen.value = false;
+            }
+          },
+        }, [
+          element("button", {
+            type: "button", class: "index-role-filter__trigger", ref: filterTrigger,
+            "aria-expanded": filterOpen.value, "aria-controls": "index-role-options",
+            onClick: () => { filterOpen.value = !filterOpen.value; },
+          }, [
+            element("span", { class: "index-role-filter__label" }, "Filtrar por cargo"),
+            element("span", { class: "index-role-filter__value" }, selectedRole.value || "Todos"),
+            element("span", { class: "index-role-filter__arrow", "aria-hidden": "true" }),
+          ]),
+          element("ul", { id: "index-role-options", class: "index-role-filter__options", hidden: !filterOpen.value },
+            options.map(role => element("li", { key: role }, [
+              element("button", {
+                type: "button", class: "index-role-filter__option", "aria-pressed": selectedRole.value === role,
+                onClick: () => {
+                  selectedRole.value = role;
+                  currentEntry.value = null;
+                  filterOpen.value = false;
+                  filterTrigger.value.focus();
+                },
+              }, role || "Todos"),
+            ]))),
+        ]),
+      ]);
+    }
 
     function sortButton(column, label) {
       const active = sortColumn.value === column;
@@ -103,14 +154,7 @@ export default {
 
     return () => element("div", { class: "index-page", lang: "es" }, [
       error.value ? element("p", { class: "index-page__error", role: "alert" }, error.value) : null,
-      element("div", { class: "index-table__filters" }, [
-        element("label", { for: "index-role-filter" }, "Filtrar por cargo"),
-        element("select", {
-          id: "index-role-filter", value: selectedRole.value,
-          onChange: event => { selectedRole.value = event.target.value; currentEntry.value = null; },
-        }, [element("option", { value: "" }, "Todos"), ...roles.value.map(role =>
-          element("option", { value: role, key: role }, role))]),
-      ]),
+      renderRoleFilter(),
       element("div", { class: normalizeClass(["index-table", { "index-table--has-open": currentEntry.value }]) }, [
         element("div", { class: "index-table__head" }, [
           sortButton("year", "Año"),
