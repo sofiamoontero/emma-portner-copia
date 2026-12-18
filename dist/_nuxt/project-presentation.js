@@ -1,3 +1,4 @@
+import StillsGallery from "./stills-gallery.js";
 import { a as element, b as component, s as normalizeClass } from "./DhhtxXwB.js";
 import { P as PortableText } from "./DqrhXEKv.js";
 import ProjectCreditsLayout from "./project-credits-layout.js";
@@ -33,12 +34,7 @@ export default {
           element("h3", null, artwork.label),
           element("img", { src: artwork.src, alt: artwork.alt, loading: "lazy", decoding: "async" }),
         ]) : null,
-        stills.length ? element("section", { class: "portfolio-project__stills" }, [
-          element("h3", null, "Stills"),
-          ...stills.map(still => element("img", {
-            key: still.src, src: still.src, alt: still.alt, loading: "lazy", decoding: "async",
-          })),
-        ]) : null,
+        stills?.length ? component(StillsGallery, { stills }) : null,
       ]);
     };
   },
