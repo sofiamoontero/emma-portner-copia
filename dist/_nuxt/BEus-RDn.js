@@ -1,6 +1,6 @@
 import {
   a as element, b as component, e as useHead, n as computed, r as ref,
-  f as onMounted, h as onUnmounted,
+  f as onMounted, h as onUnmounted, s as normalizeClass,
 } from "./DhhtxXwB.js";
 import { P as PortableText } from "./DqrhXEKv.js";
 import ProjectCreditsLayout from "./project-credits-layout.js";
@@ -83,7 +83,7 @@ export default {
     function row(entry) {
       const open = currentEntry.value === entry._id;
       const detailsId = "index-details-" + entry._id;
-      return element("div", { class: ["index-row", { "index-row--open": open }], key: entry._id }, [
+      return element("div", { class: normalizeClass(["index-row", { "index-row--open": open }]), key: entry._id }, [
         element("button", {
           type: "button", class: "index-row__main", "aria-expanded": open, "aria-controls": detailsId,
           onClick: () => { currentEntry.value = open ? null : entry._id; },
@@ -111,7 +111,7 @@ export default {
         }, [element("option", { value: "" }, "Todos"), ...roles.value.map(role =>
           element("option", { value: role, key: role }, role))]),
       ]),
-      element("div", { class: ["index-table", { "index-table--has-open": currentEntry.value }] }, [
+      element("div", { class: normalizeClass(["index-table", { "index-table--has-open": currentEntry.value }]) }, [
         element("div", { class: "index-table__head" }, [
           sortButton("year", "Año"),
           element("span", { class: "index-table__col--category" }, "Categoría"),

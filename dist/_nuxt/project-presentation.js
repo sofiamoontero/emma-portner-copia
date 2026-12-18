@@ -1,4 +1,4 @@
-import { a as element, b as component } from "./DhhtxXwB.js";
+import { a as element, b as component, s as normalizeClass } from "./DhhtxXwB.js";
 import { P as PortableText } from "./DqrhXEKv.js";
 import ProjectCreditsLayout from "./project-credits-layout.js";
 
@@ -14,9 +14,9 @@ export default {
 
       return element("article", { class: "portfolio-project", lang: "es" }, [
         element("header", { class: "portfolio-project__header" }, [
-          element("div", { class: ["portfolio-project__title-row", {
+          element("div", { class: normalizeClass(["portfolio-project__title-row", {
             "portfolio-project__title-row--inline": layout === "inline",
-          }] }, [
+          }]) }, [
             element("h2", { class: "portfolio-project__title" }, props.title),
             kind,
           ]),
